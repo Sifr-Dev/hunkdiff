@@ -1,4 +1,5 @@
 // hunkdiff prototype entry point (the diff tool).
+// prototype entry point for hunkdiff
 mod words;
 
 fn greet(name: &str) -> String {
