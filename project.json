@@ -1,9 +1,13 @@
 {
-  "name": "hunkdiff",
-  "description": "Structured diff tool",
+  "name": "Diffract",
+  "displayName": "Diffract",
+  "repo": "hunkdiff",
+  "description": "Zero-dependency byte-preserving unified line diff (Rust)",
+  "summary": "Deterministic LCS line diff with GNU-style unified hunks, explicit memory limits and a differential oracle.",
   "stack": [
     "cargo"
   ],
   "status": "active",
-  "primary_language": "Rust"
+  "primary_language": "Rust",
+  "license": "MIT"
 }
