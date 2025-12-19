@@ -1,6 +1,6 @@
 {
-  "name": "Diffract",
-  "displayName": "Diffract",
+  "name": "hunkdiff",
+  "displayName": "hunkdiff",
   "repo": "hunkdiff",
   "description": "Zero-dependency byte-preserving unified line diff (Rust)",
   "summary": "Deterministic LCS line diff with GNU-style unified hunks, explicit memory limits and a differential oracle.",

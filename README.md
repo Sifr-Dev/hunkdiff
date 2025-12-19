@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Diffract — byte-preserving line diff" width="100%">
+<img src="assets/banner.svg" alt="hunkdiff — byte-preserving line diff" width="100%">
 
-# Diffract
+# hunkdiff
 
 **Zero-dependency, byte-preserving unified line diff in Rust.**
 
@@ -16,20 +16,20 @@
 
 </div>
 
-> Diffract (formerly `hunkdiff`) prints unified hunks you can apply, over bytes
+> hunkdiff (formerly `hunkdiff`) prints unified hunks you can apply, over bytes
 > you never had to decode, and tells you which of its own choices are policy
 > rather than luck.
 
 ## What it is
 
-Diffract is a line-oriented diff with a fixed, documented policy. It splits
+hunkdiff is a line-oriented diff with a fixed, documented policy. It splits
 input on LF only, compares raw byte lines, computes a minimum-edit LCS alignment
 with deletion-first tie-breaking, and emits unified hunks with three context
 lines. Exit status is `0` for identical input, `1` for differences and `2` for
 an error, so it can replace `diff -u` in scripts that only check status.
 
 The crate and binary keep their original name, `hunkdiff`; the product name is
-Diffract and the repository is still `Sifr-Dev/hunkdiff`.
+hunkdiff and the repository is still `Sifr-Dev/hunkdiff`.
 
 ## Current capabilities
 
@@ -132,7 +132,7 @@ build, warm page cache.
 | `hunkdiff` | 0.03 s | 65 MB |
 | GNU `diff -u` | < 0.01 s | 4.7 MB |
 
-The matrix alone accounts for `4 × 16.0 M = 64 MB`, which is the design: Diffract
+The matrix alone accounts for `4 × 16.0 M = 64 MB`, which is the design: hunkdiff
 trades memory for a simple, provably optimal LCS. GNU diff uses a different
 (Myers) algorithm with much smaller memory. This is not a throughput claim for
 large inputs — the DP is `O(n·m)` by construction and capped at 64 Mi cells.
