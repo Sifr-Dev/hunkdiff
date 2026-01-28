@@ -20,6 +20,8 @@
 > you never had to decode, and tells you which of its own choices are policy
 > rather than luck.
 
+<p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
+
 ## What it is
 
 This is a line-oriented diff with a fixed, documented policy. It splits
@@ -163,3 +165,10 @@ large inputs — the DP is `O(n·m)` by construction and capped at 64 Mi cells.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <img src="assets/negative-mark.svg" alt="Negative mark" width="40" height="40"><br>
+  Part of the <strong>Negative</strong> portfolio · <a href="README.ar.md">العربية</a>
+</p>
