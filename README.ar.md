@@ -32,6 +32,14 @@ cargo build --release --locked
 
 ## البدء السريع
 
+ملفان من ثلاثة أسطر، بينهما كلمة واحدة:
+
+```sh
+printf 'same\nold\nend\n' > old.txt
+printf 'same\nnew\nend\n' > new.txt
+cp new.txt same.txt
+```
+
 ```console
 $ ./target/release/hunkdiff old.txt new.txt
 @@ -1,3 +1,3 @@
