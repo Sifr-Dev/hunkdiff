@@ -7,6 +7,6 @@ description = "Zero-dependency line diff with unified hunks, deterministic tie-b
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/Sifr-Dev/hunkdiff"
-homepage = "https://github.com/Sifr-Dev/hunkdiff"
 keywords = ["diff", "unified-diff", "lcs", "patch", "cli"]
 categories = ["command-line-utilities", "algorithms"]
+exclude = ["/.github", "/project.json"]
