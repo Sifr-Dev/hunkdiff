@@ -4,6 +4,14 @@
 
 # hunkdiff
 
+```text
+█   █ █   █ █   █ █   █ ████  █████ █████ █████
+█   █ █   █ ██  █ █  █  █   █   █   █     █
+█████ █   █ █ █ █ ███   █   █   █   ████  ████
+█   █ █   █ █  ██ █  █  █   █   █   █     █
+█   █  ███  █   █ █   █ ████  █████ █     █
+```
+
 **Zero-dependency, byte-preserving unified line diff in Rust.**
 
 <p>
@@ -35,7 +43,7 @@ on `PATH`. The crate and the command are both named `hunkdiff`. There is also an
 Arch recipe in `packaging/arch/`. Python 3 is only needed for the differential
 oracle.
 
-## Quick start
+## Run it
 
 Two three-line files, one word apart:
 
