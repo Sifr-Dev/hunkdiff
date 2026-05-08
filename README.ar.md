@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="hunkdiff — فروق أسطر محافظة على البايتات" width="100%">
+<img src="assets/banner.svg" alt="hunkdiff: فروق أسطر محافظة على البايتات" width="100%">
 
 # hunkdiff
 
