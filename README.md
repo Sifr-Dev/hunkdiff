@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="hunkdiff — byte-preserving line diff" width="100%">
+<img src="assets/banner.svg" alt="hunkdiff: byte-preserving line diff" width="100%">
 
 # hunkdiff
 
