@@ -1,0 +1,33 @@
+# Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+pkgname=hunkdiff
+pkgver=0.1.1
+pkgrel=1
+pkgdesc='Zero-dependency byte-preserving unified line diff'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Sifr-Dev/hunkdiff'
+license=('MIT')
+makedepends=('cargo' 'rust' 'python')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('3315f9c270c173486af8fa87fd7ae181b7d45dcb3e718af4375ce3448ea9f164')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --release --frozen
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  cargo test --release --frozen
+  python3 tests/differential.py target/release/hunkdiff --cases 300 --seed 20261125
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/hunkdiff "$pkgdir/usr/bin/hunkdiff"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
