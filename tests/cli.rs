@@ -12,11 +12,12 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         static NEXT_ID: AtomicU64 = AtomicU64::new(0);
-        let directory = std::env::temp_dir().join(format!(
+        let directory = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!(
             "hunkdiff-cli-{}-{}",
             std::process::id(),
             NEXT_ID.fetch_add(1, Ordering::Relaxed)
         ));
+        fs::create_dir_all(directory.parent().unwrap()).unwrap();
         fs::create_dir(&directory).unwrap();
         Self { directory }
     }
