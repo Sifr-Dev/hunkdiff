@@ -1,4 +1,4 @@
-//! hunkdiff — zero-dependency, byte-preserving line diff.
+//! hunkdiff: zero-dependency, byte-preserving line diff.
 //!   hunkdiff [a|-] [b|-]
 //! Exit 0 = identical, 1 = different, 2 = error. Unified hunks have three
 //! lines of context on each side and use deterministic deletion-first LCS ties.
