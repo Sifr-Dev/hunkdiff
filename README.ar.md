@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="hunkdiff: فروق أسطر محافظة على البايتات" width="100%">
+<img src="assets/banner.svg" alt="hunkdiff: فروق أسطر تحافظ على البايتات" width="100%">
 
 # hunkdiff
 
@@ -12,7 +12,7 @@
 █   █  ███  █   █ █   █ ████  █████ █     █
 ```
 
-**فروق أسطر موحّدة (unified diff) محافظة على البايتات، بلا أي اعتماديات، بلغة Rust.**
+**فروق أسطر موحّدة تحافظ على البايتات، بلا اعتماديات، مكتوبة بلغة Rust.**
 
 </div>
 
@@ -22,11 +22,22 @@
 
 <div dir="rtl" align="right">
 
-أداة مقارنة أسطر تطبع مقاطع موحّدة وتوضّح بدقة كيف تتصرف. تعمل على البايتات
-الخام فلا يوجد ترميز تخطئ فيه، وتنتهي بالرمز 0 أو 1 أو 2 مثل `diff -u`، فتصلح
-للسكربتات التي تفحص حالة الخروج فقط.
+يقارن `hunkdiff` ملفين سطرًا بسطر ويطبع فروقًا موحّدة. يقرأ الملفات كبايتات
+خام، فلا يعيد ترميزها، ويستخدم رموز الخروج نفسها التي يستخدمها `diff -u`: صفر
+عند التطابق، وواحد عند الاختلاف، واثنان عند الخطأ. لذلك يمكن تضمينه في
+السكربتات وفحوص التكامل المستمر دون تحليل المخرجات. تعتمد المحاذاة على
+التتابع المشترك الأطول (LCS) عبر مصفوفة برمجة ديناميكية، مع قاعدة تعادل
+ثابتة، فينتج الزوج نفسه المقاطع نفسها في كل تشغيل وعلى كل منصة.
 
 ## التثبيت
+
+من crates.io:
+
+```sh
+cargo install hunkdiff --locked
+```
+
+من المصدر:
 
 ```sh
 git clone https://github.com/Sifr-Dev/hunkdiff.git
@@ -34,42 +45,48 @@ cd hunkdiff
 cargo build --release --locked
 ```
 
-الملف التنفيذي هو `./target/release/hunkdiff`، و`cargo install --path .` يضعه في
-`PATH`. اسم الحزمة والأمر `hunkdiff`. وهناك وصفة Arch في `packaging/arch/`.
-ولا تحتاج Python 3 إلا للمقارنة التفاضلية.
+الملف التنفيذي هو `target/release/hunkdiff`، و`cargo install --path .` يضعه في
+`PATH`. اسم الحزمة والأمر `hunkdiff`. توجد وصفة AUR وتعبير Nix في
+`packaging/`، وكلاهما يبني الحزمة المنشورة 0.1.1. لا تحتاج Python 3 إلا
+للمقارنة التفاضلية.
 
-## شغّله
+## مثال
 
-ملفان من ثلاثة أسطر، بينهما كلمة واحدة:
+ملفا إعداد لبوابة، أربعة عشر سطرًا لكل منهما، مع تغيير عدد العمال وحد
+الاتصالات:
 
 ```sh
-printf 'same\nold\nend\n' > old.txt
-printf 'same\nnew\nend\n' > new.txt
-cp new.txt same.txt
+printf 'listen = "0.0.0.0:8443"\nworkers = 4\nkeepalive_s = 75\ntimeout_ms = 30000\ntls_min = "1.2"\n\n[logging]\naccess_log = "/var/log/gateway/access.log"\nerror_log = "/var/log/gateway/error.log"\nformat = "text"\n\n[limits]\nmax_body = 1048576\nmax_connections = 512\n' > before.conf
+printf 'listen = "0.0.0.0:8443"\nworkers = 16\nkeepalive_s = 75\ntimeout_ms = 30000\ntls_min = "1.2"\n\n[logging]\naccess_log = "/var/log/gateway/access.log"\nerror_log = "/var/log/gateway/error.log"\nformat = "text"\n\n[limits]\nmax_body = 1048576\nmax_connections = 1024\n' > after.conf
 ```
 
 ```console
-$ ./target/release/hunkdiff old.txt new.txt
-@@ -1,3 +1,3 @@
- same
--old
-+new
- end
+$ hunkdiff before.conf after.conf; echo $?
+@@ -1,5 +1,5 @@
+ listen = "0.0.0.0:8443"
+-workers = 4
++workers = 16
+ keepalive_s = 75
+ timeout_ms = 30000
+ tls_min = "1.2"
+@@ -11,4 +11,4 @@
+ 
+ [limits]
+ max_body = 1048576
+-max_connections = 512
++max_connections = 1024
+1
 
-$ printf 'same\nnew\nend\n' | ./target/release/hunkdiff old.txt -
-@@ -1,3 +1,3 @@
- same
--old
-+new
- end
-
-$ ./target/release/hunkdiff same.txt same.txt; echo $?
+$ hunkdiff before.conf before.conf; echo $?
 0
 
-$ ./target/release/hunkdiff old.txt missing.txt; echo $?
-hunkdiff: cannot read missing.txt: No such file or directory (os error 2)
+$ hunkdiff before.conf missing.conf; echo $?
+hunkdiff: cannot read missing.conf: No such file or directory (os error 2)
 2
 ```
+
+لا يطبع المخرج ترويسات `---`/`+++` لأنه يقارن المحتوى لا المسارات. يقرأ
+الرمز `-` الإدخال القياسي مرة واحدة، و`hunkdiff - -` يقارن ذلك التدفق بنفسه.
 
 ## رموز الخروج
 
@@ -79,18 +96,17 @@ hunkdiff: cannot read missing.txt: No such file or directory (os error 2)
 | 1 | بينهما اختلاف |
 | 2 | خطأ، مثل ملف غير قابل للقراءة أو مدخل أكبر من سقف المصفوفة |
 
-## كيف تتصرف الأداة
+## كيف يعمل
 
-- تُقسَّم الأسطر عند LF فقط. ملف CRLF يحتفظ بالحرف `\r` ويُقارَن كجزء من السطر.
+- تُقسَّم الأسطر عند LF فقط. ملف CRLF يحتفظ بالحرف `\r` ويُقارن كجزء من السطر.
 - ترميز UTF-8 غير الصالح وبايتات NUL تمر دون تغيير.
-- الإخراج مقاطع موحّدة بثلاثة أسطر سياق مثل `diff -u`، لكن بلا أسماء ملفات ولا
-  طوابع زمنية. التغييرات التي بينها ستة أسطر مشتركة أو أقل تُدمج في مقطع واحد،
-  وسبعة أو أكثر تنفصل.
-- عند وجود محاذاتين بنفس الطول تختار الأداة المحاذاة نفسها دائمًا (الحذف أولًا)،
-  في كل مرة وعلى كل منصة. في بعض حالات الأسطر المتكررة يختلف ذلك عن GNU diff،
-  وكلتاهما محاذاة صحيحة بأقل عدد تعديلات.
-- الرمز `-` يقرأ الإدخال القياسي مرة واحدة، و`hunkdiff - -` يقارن ذلك التدفق
-  بنفسه.
+- يستخدم المخرج ثلاثة أسطر سياق. التغييرات التي بينها ستة أسطر مشتركة أو أقل
+  تُدمج في مقطع واحد، وسبعة أو أكثر تنفصل.
+- عند وجود محاذاتين بنفس الطول يختار الأداة المحاذاة نفسها دائمًا، الحذف
+  أولًا، في كل مرة وعلى كل منصة. في بعض حالات الأسطر المتكررة يختلف ذلك عن
+  GNU diff، وكلتاهما محاذاة صحيحة بأقل عدد تعديلات.
+- تُعامَل المسارات غير الصالحة بترميز UTF-8 كسلاسل نظام خام. قد يرفض نظام
+  ملفات macOS إنشاء مثل هذه الأسماء، وتستبدل رسالة الخطأ البايت غير الصالح.
 
 السياسة الكاملة في [docs/verification.md](docs/verification.md).
 
@@ -99,8 +115,7 @@ hunkdiff: cannot read missing.txt: No such file or directory (os error 2)
 - يزداد الزمن والذاكرة بحاصل ضرب عدد أسطر الملفين. المصفوفة محدودة بـ
   67,108,864 خلية (256 ميبيبايت)، وفوق ذلك تنتهي الأداة بالرمز 2 بدل تغيير
   الخوارزمية.
-- تُقرأ الملفات كاملة في الذاكرة. لا وضع تدفقي.
-- لقطة حزمة Arch في `packaging/arch/` من الإصدار 0.1.1 ولا يعيد CI توليدها.
+- تُقرأ الملفات كاملة في الذاكرة. لا يوجد وضع تدفقي.
 
 ## ما لا يفعله
 
@@ -130,16 +145,22 @@ $ python3 tests/differential.py target/debug/hunkdiff --cases 1000 --seed 202611
 PASS: 1018 cases (1000 random, seed 20261120); 182 uniquely aligned; GNU semantic checks 1018, exact hunk-body matches 900; each output validated twice
 ```
 
-12 اختبار Cargo تعمل على Ubuntu وmacOS وWindows. ومهمة المقارنة التفاضلية على
-Ubuntu تقارن 1,018 حالة مع `diff -u` من GNU ونموذج Python مستقل، وتتحقق من كل
-مخرج مرتين. الفرق بين 1,018 مطابقة دلالية و900 مطابقة دقيقة لجسم المقطع هو
-سياسة التعادل الموثّقة، وليس فشلًا. الأزمنة والذاكرة في
-[docs/benchmarks.md](docs/benchmarks.md)، وخط المعالجة في
-[docs/architecture.md](docs/architecture.md).
+تعمل 12 اختبار Cargo على Ubuntu وmacOS وWindows. وتقارن مهمة الاختبار
+التفاضلي على Ubuntu 1,018 حالة مع `diff -u` من GNU ونموذج Python مستقل،
+وتتحقق من كل مخرج مرتين. الفرق بين 1,018 مطابقة دلالية و900 مطابقة دقيقة لجسم
+المقطع هو سياسة التعادل الموثّقة، وليس فشلًا.
+
+## التوثيق
+
+- [docs/architecture.md](docs/architecture.md): خط المعالجة وبنية البيانات وحد
+  الموارد.
+- [docs/verification.md](docs/verification.md): سياسة التوافق والمجموعة
+  والتحققات.
+- [docs/benchmarks.md](docs/benchmarks.md): الأزمنة والذاكرة مقابل GNU diff.
 
 ## الترخيص
 
-MIT، انظر [LICENSE](LICENSE).
+MIT، انظر [LICENSE](LICENSE). حقوق النشر (c) 2026 Mohamed Salahy.
 
 ---
 
