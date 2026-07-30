@@ -16,7 +16,7 @@
 
 <p>
   <img alt="Rust 2021" src="https://img.shields.io/badge/RUST-2021-dea584?style=for-the-badge&logo=rust&logoColor=white&labelColor=05070a">
-  <img alt="Build: Cargo" src="https://img.shields.io/badge/BUILD-CARGO-c8cdd7?style=for-the-badge&labelColor=05070a">
+  <img alt="crates.io 0.1.1" src="https://img.shields.io/crates/v/hunkdiff?style=for-the-badge&labelColor=05070a&color=dea584">
   <img alt="Tests: 12 cargo + 1018 oracle cases" src="https://img.shields.io/badge/TESTS-12_CARGO_%2B_1018_ORACLE-39c5cf?style=for-the-badge&labelColor=05070a">
   <img alt="License MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043?style=for-the-badge&labelColor=05070a">
   <img alt="CI" src="https://github.com/Sifr-Dev/hunkdiff/actions/workflows/ci.yml/badge.svg">
@@ -24,13 +24,24 @@
 
 </div>
 
-A line diff that prints unified hunks and tells you exactly how it behaves. It
-works on raw bytes, so there is no encoding to get wrong, and it exits 0, 1 or 2
-like `diff -u`, so a script that only checks the status can use it.
+hunkdiff compares two files line by line and prints a unified diff. It works on
+raw bytes, so input is never re-encoded, and it returns the status codes of
+`diff -u`: 0 when the inputs are identical, 1 when they differ, 2 on error.
+Scripts and CI checks can use it without parsing the output. The alignment is a
+suffix dynamic-programming LCS with a fixed tie rule, so the same pair of files
+produces the same hunks on every run and every platform.
 
 <p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
 
 ## Install
+
+From crates.io:
+
+```sh
+cargo install hunkdiff --locked
+```
+
+From source:
 
 ```sh
 git clone https://github.com/Sifr-Dev/hunkdiff.git
@@ -38,43 +49,49 @@ cd hunkdiff
 cargo build --release --locked
 ```
 
-The binary is `./target/release/hunkdiff`, and `cargo install --path .` puts it
-on `PATH`. The crate and the command are both named `hunkdiff`. There is also an
-Arch recipe in `packaging/arch/`. Python 3 is only needed for the differential
-oracle.
+The binary is `target/release/hunkdiff`, and `cargo install --path .` puts it on
+`PATH`. The crate and the command are both named `hunkdiff`. An AUR recipe and a
+Nix expression live in `packaging/`; both build the published 0.1.1 crate.
+Python 3 is only needed for the differential oracle.
 
 ## Run it
 
-Two three-line files, one word apart:
+Two gateway configurations, fourteen lines each, with one worker count and one
+connection limit changed:
 
 ```sh
-printf 'same\nold\nend\n' > old.txt
-printf 'same\nnew\nend\n' > new.txt
-cp new.txt same.txt
+printf 'listen = "0.0.0.0:8443"\nworkers = 4\nkeepalive_s = 75\ntimeout_ms = 30000\ntls_min = "1.2"\n\n[logging]\naccess_log = "/var/log/gateway/access.log"\nerror_log = "/var/log/gateway/error.log"\nformat = "text"\n\n[limits]\nmax_body = 1048576\nmax_connections = 512\n' > before.conf
+printf 'listen = "0.0.0.0:8443"\nworkers = 16\nkeepalive_s = 75\ntimeout_ms = 30000\ntls_min = "1.2"\n\n[logging]\naccess_log = "/var/log/gateway/access.log"\nerror_log = "/var/log/gateway/error.log"\nformat = "text"\n\n[limits]\nmax_body = 1048576\nmax_connections = 1024\n' > after.conf
 ```
 
 ```console
-$ ./target/release/hunkdiff old.txt new.txt
-@@ -1,3 +1,3 @@
- same
--old
-+new
- end
+$ hunkdiff before.conf after.conf; echo $?
+@@ -1,5 +1,5 @@
+ listen = "0.0.0.0:8443"
+-workers = 4
++workers = 16
+ keepalive_s = 75
+ timeout_ms = 30000
+ tls_min = "1.2"
+@@ -11,4 +11,4 @@
+ 
+ [limits]
+ max_body = 1048576
+-max_connections = 512
++max_connections = 1024
+1
 
-$ printf 'same\nnew\nend\n' | ./target/release/hunkdiff old.txt -
-@@ -1,3 +1,3 @@
- same
--old
-+new
- end
-
-$ ./target/release/hunkdiff same.txt same.txt; echo $?
+$ hunkdiff before.conf before.conf; echo $?
 0
 
-$ ./target/release/hunkdiff old.txt missing.txt; echo $?
-hunkdiff: cannot read missing.txt: No such file or directory (os error 2)
+$ hunkdiff before.conf missing.conf; echo $?
+hunkdiff: cannot read missing.conf: No such file or directory (os error 2)
 2
 ```
+
+The output has no `---`/`+++` headers, because hunkdiff diffs content and not
+paths. Standard input is read with `-`, and `hunkdiff - -` compares that stream
+with itself.
 
 ## Exit codes
 
@@ -89,14 +106,14 @@ hunkdiff: cannot read missing.txt: No such file or directory (os error 2)
 - Lines are split on LF only. A CRLF file keeps its `\r` and compares it as part
   of the line.
 - Invalid UTF-8 and NUL bytes pass through unchanged.
-- Output is unified hunks with three context lines, like `diff -u`, but without
-  file names and timestamps. Changes with up to six common lines between them
-  merge into one hunk; seven or more split.
+- Output uses three context lines. Changes with up to six common lines between
+  them merge into one hunk; seven or more split.
 - When two alignments are equally short it always picks the same one, deletions
   first, on every run and every platform. In some repeated-line cases this
   differs from GNU diff, and both are valid minimum-edit diffs.
-- `-` reads standard input once, and `hunkdiff - -` compares that stream with
-  itself.
+- Paths that are not valid UTF-8 are handled as raw OS strings. On macOS the
+  filesystem may reject creating such names, and the diagnostic uses a
+  replacement character.
 
 The full policy is in [docs/verification.md](docs/verification.md).
 
@@ -106,8 +123,6 @@ The full policy is in [docs/verification.md](docs/verification.md).
   capped at 67,108,864 cells (256 MiB); above that it exits 2 instead of
   switching to another algorithm.
 - Whole files are read into memory. There is no streaming mode.
-- An Arch package snapshot under `packaging/arch/` is from 0.1.1 and is not
-  regenerated by CI.
 
 ## What it does not do
 
@@ -140,13 +155,20 @@ PASS: 1018 cases (1000 random, seed 20261120); 182 uniquely aligned; GNU semanti
 12 Cargo tests run on Ubuntu, macOS and Windows. The differential job compares
 1,018 cases with GNU `diff -u` and an independent Python model on Ubuntu, and
 validates each output twice. The gap between 1,018 semantic matches and 900
-exact hunk-body matches is the documented tie policy, not a failure. Timings and
-memory are in [docs/benchmarks.md](docs/benchmarks.md), the pipeline is in
-[docs/architecture.md](docs/architecture.md).
+exact hunk-body matches is the documented tie policy, not a failure.
+
+## Documentation
+
+- [docs/architecture.md](docs/architecture.md): pipeline, data structures and
+  the resource limit.
+- [docs/verification.md](docs/verification.md): compatibility policy, corpus
+  and assertions.
+- [docs/benchmarks.md](docs/benchmarks.md): timings and peak memory against GNU
+  diff.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahy.
 
 ---
 
