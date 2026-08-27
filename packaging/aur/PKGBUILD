@@ -6,23 +6,18 @@ pkgdesc='Zero-dependency byte-preserving unified line diff'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Sifr-Dev/hunkdiff'
 license=('MIT')
-makedepends=('cargo' 'rust' 'python')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3315f9c270c173486af8fa87fd7ae181b7d45dcb3e718af4375ce3448ea9f164')
-
-prepare() {
-  cd "$pkgname-$pkgver"
-  cargo fetch --locked
-}
+makedepends=('cargo' 'python')
+source=("$pkgname-$pkgver.crate::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
+sha256sums=('d040f8d0ee3e067b6982da5b9c4b94511e0d779817158a819872fcd53372d7ef')
 
 build() {
   cd "$pkgname-$pkgver"
-  cargo build --release --frozen
+  cargo build --release --locked --offline
 }
 
 check() {
   cd "$pkgname-$pkgver"
-  cargo test --release --frozen
+  cargo test --release --locked --offline
   python3 tests/differential.py target/release/hunkdiff --cases 300 --seed 20261125
 }
 

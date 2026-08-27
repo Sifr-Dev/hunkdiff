@@ -1,7 +1,7 @@
 /target
-/packaging/arch/pkg/
-/packaging/arch/src/
-/packaging/arch/*.tar.gz
-/packaging/arch/*.pkg.tar.zst
+/packaging/aur/pkg/
+/packaging/aur/src/
+/packaging/aur/*.crate
+/packaging/aur/*.pkg.tar.zst
 __pycache__/
 *.pyc
