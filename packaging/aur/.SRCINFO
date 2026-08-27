@@ -7,9 +7,8 @@ pkgbase = hunkdiff
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	makedepends = rust
 	makedepends = python
-	source = hunkdiff-0.1.1.tar.gz::https://github.com/Sifr-Dev/hunkdiff/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 3315f9c270c173486af8fa87fd7ae181b7d45dcb3e718af4375ce3448ea9f164
+	source = hunkdiff-0.1.1.crate::https://static.crates.io/crates/hunkdiff/hunkdiff-0.1.1.crate
+	sha256sums = d040f8d0ee3e067b6982da5b9c4b94511e0d779817158a819872fcd53372d7ef
 
 pkgname = hunkdiff
