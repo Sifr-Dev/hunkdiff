@@ -49,8 +49,8 @@ cd hunkdiff
 cargo build --release --locked
 ```
 
-The binary is `target/release/hunkdiff`, and `cargo install --path .` puts it on
-`PATH`. The crate and the command are both named `hunkdiff`. An AUR recipe and a
+The binary from a source build is `target/release/hunkdiff`, and
+`cargo install --path .` puts it on `PATH`. The crate and the command are both named `hunkdiff`. An AUR recipe and a
 Nix expression live in `packaging/`; both build the published 0.1.1 crate.
 Python 3 is only needed for the differential oracle.
 
