@@ -16,7 +16,7 @@
 
 <p>
   <img alt="Rust 2021" src="https://img.shields.io/badge/RUST-2021-dea584?style=for-the-badge&logo=rust&logoColor=white&labelColor=05070a">
-  <img alt="crates.io 0.1.1" src="https://img.shields.io/crates/v/hunkdiff?style=for-the-badge&labelColor=05070a&color=dea584">
+  <img alt="crates.io 0.1.2" src="https://img.shields.io/crates/v/hunkdiff?style=for-the-badge&labelColor=05070a&color=dea584">
   <img alt="Tests: 12 cargo + 1018 oracle cases" src="https://img.shields.io/badge/TESTS-12_CARGO_%2B_1018_ORACLE-39c5cf?style=for-the-badge&labelColor=05070a">
   <img alt="License MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043?style=for-the-badge&labelColor=05070a">
   <img alt="CI" src="https://github.com/Sifr-Dev/hunkdiff/actions/workflows/ci.yml/badge.svg">
@@ -51,7 +51,7 @@ cargo build --release --locked
 
 The binary from a source build is `target/release/hunkdiff`, and
 `cargo install --path .` puts it on `PATH`. The crate and the command are both named `hunkdiff`. An AUR recipe and a
-Nix expression live in `packaging/`; both build the published 0.1.1 crate.
+Nix expression live in `packaging/`; both build the published 0.1.2 crate.
 Python 3 is only needed for the differential oracle.
 
 ## Run it
@@ -165,6 +165,7 @@ exact hunk-body matches is the documented tie policy, not a failure.
   and assertions.
 - [docs/benchmarks.md](docs/benchmarks.md): timings and peak memory against GNU
   diff.
+- [CHANGELOG.md](CHANGELOG.md): user-visible changes between releases.
 
 ## License
 

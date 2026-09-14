@@ -47,7 +47,7 @@ cargo build --release --locked
 
 الملف التنفيذي بعد البناء من المصدر هو `target/release/hunkdiff`، و
 `cargo install --path .` يضعه في `PATH`. اسم الحزمة والأمر `hunkdiff`. توجد وصفة AUR وتعبير Nix في
-`packaging/`، وكلاهما يبني الحزمة المنشورة 0.1.1. لا تحتاج Python 3 إلا
+`packaging/`، وكلاهما يبني الحزمة المنشورة 0.1.2. لا تحتاج Python 3 إلا
 للمقارنة التفاضلية.
 
 ## مثال
@@ -157,6 +157,7 @@ PASS: 1018 cases (1000 random, seed 20261120); 182 uniquely aligned; GNU semanti
 - [docs/verification.md](docs/verification.md): سياسة التوافق والمجموعة
   والتحققات.
 - [docs/benchmarks.md](docs/benchmarks.md): الأزمنة والذاكرة مقابل GNU diff.
+- [CHANGELOG.md](CHANGELOG.md): التغييرات الظاهرة للمستخدم بين الإصدارات.
 
 ## الترخيص
 
