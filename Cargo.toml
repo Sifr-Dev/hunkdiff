@@ -1,6 +1,6 @@
 [package]
 name = "hunkdiff"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 authors = ["Mohamed Salahy"]
 description = "Zero-dependency line diff with unified hunks, deterministic tie-breaking and diff -u exit codes"
@@ -9,4 +9,4 @@ readme = "README.md"
 repository = "https://github.com/Sifr-Dev/hunkdiff"
 keywords = ["diff", "unified-diff", "lcs", "patch", "cli"]
 categories = ["command-line-utilities", "algorithms"]
-exclude = ["/.github", "/project.json"]
+exclude = ["/.github", "/project.json", "/packaging"]
