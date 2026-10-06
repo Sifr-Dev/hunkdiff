@@ -1,6 +1,6 @@
 pkgbase = hunkdiff
 	pkgdesc = Zero-dependency byte-preserving unified line diff
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/Sifr-Dev/hunkdiff
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = hunkdiff
 	license = MIT
 	makedepends = cargo
 	makedepends = python
-	source = hunkdiff-0.1.1.crate::https://static.crates.io/crates/hunkdiff/hunkdiff-0.1.1.crate
-	sha256sums = d040f8d0ee3e067b6982da5b9c4b94511e0d779817158a819872fcd53372d7ef
+	source = hunkdiff-0.1.2.crate::https://static.crates.io/crates/hunkdiff/hunkdiff-0.1.2.crate
+	sha256sums = 6329de3a0fd52e63e6ca171e4542533147f9c0cfdf03e03317b1415d041d0680
 
 pkgname = hunkdiff
