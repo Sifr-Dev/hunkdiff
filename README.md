@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="hunkdiff: byte-preserving line diff" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="hunkdiff" width="64" height="64"></p>
 
 # hunkdiff
 
@@ -167,13 +167,8 @@ exact hunk-body matches is the documented tie policy, not a failure.
   diff.
 - [CHANGELOG.md](CHANGELOG.md): user-visible changes between releases.
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/hunkdiff/">hunkdiff</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahy.
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="Sifr mark" width="40" height="40"><br>
-  <a href="README.ar.md">العربية</a>
-</p>
