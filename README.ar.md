@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="hunkdiff: فروق أسطر تحافظ على البايتات" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="hunkdiff" width="64" height="64"></p>
 
 # hunkdiff
 
@@ -159,15 +159,10 @@ PASS: 1018 cases (1000 random, seed 20261120); 182 uniquely aligned; GNU semanti
 - [docs/benchmarks.md](docs/benchmarks.md): الأزمنة والذاكرة مقابل GNU diff.
 - [CHANGELOG.md](CHANGELOG.md): التغييرات الظاهرة للمستخدم بين الإصدارات.
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/hunkdiff/">hunkdiff</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## الترخيص
 
 MIT، انظر [LICENSE](LICENSE). حقوق النشر (c) 2026 Mohamed Salahy.
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="علامة Sifr" width="40" height="40"><br>
-  <a href="README.md">English</a>
-</p>
 
 </div>
