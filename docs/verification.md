@@ -1,5 +1,7 @@
 # Verification and compatible policy
 
+**English** | [العربية](ar/verification.md)
+
 Run from the repository root:
 
 ```sh
