@@ -1,5 +1,7 @@
 # Architecture and limits
 
+**English** | [العربية](ar/architecture.md)
+
 ## Pipeline
 
 `hunkdiff` is a zero-runtime-dependency Rust command-line program.
