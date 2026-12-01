@@ -37,6 +37,14 @@ oracle.
 
 ## Quick start
 
+Two three-line files, one word apart:
+
+```sh
+printf 'same\nold\nend\n' > old.txt
+printf 'same\nnew\nend\n' > new.txt
+cp new.txt same.txt
+```
+
 ```console
 $ ./target/release/hunkdiff old.txt new.txt
 @@ -1,3 +1,3 @@
