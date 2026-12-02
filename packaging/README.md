@@ -1,52 +1,61 @@
 # Packaging
 
-Source recipes for hunkdiff 0.1.1. Both build from the `v0.1.1` tag tarball.
+Source recipes for hunkdiff 0.1.1. Both build the published crate, so the
+binary, tests and licence come from the same artifact that `cargo install`
+uses.
 
 | Item | Value |
 |---|---|
-| Release tarball | `https://github.com/Sifr-Dev/hunkdiff/archive/refs/tags/v0.1.1.tar.gz` |
-| SHA256 | `3315f9c270c173486af8fa87fd7ae181b7d45dcb3e718af4375ce3448ea9f164` |
+| Crate tarball | `https://static.crates.io/crates/hunkdiff/hunkdiff-0.1.1.crate` |
+| SHA256 | `d040f8d0ee3e067b6982da5b9c4b94511e0d779817158a819872fcd53372d7ef` |
+| SRI hash of the unpacked tree | `sha256-gHrLtub0haylG5MlZDOGD+HpDkIRPyfbaoWHw1IJdEA=` |
 | Archive root | `hunkdiff-0.1.1` |
 
-The crate is also published on crates.io as `hunkdiff` 0.1.1; the AUR recipe
-uses the GitHub tag so the test harness in `tests/` is part of the source.
+Layout:
+
+```
+packaging/
+  README.md
+  aur/PKGBUILD
+  aur/.SRCINFO
+  nix/default.nix
+```
 
 ## AUR
 
-Files: `aur/PKGBUILD`, `aur/.SRCINFO`. The recipe builds with cargo, runs the
-Rust tests plus `tests/differential.py` against the release binary, and installs
-`/usr/bin/hunkdiff` and the MIT licence. It has no runtime dependencies and
-covers `x86_64` and `aarch64`.
+`aur/PKGBUILD` builds from the crates.io tarball, runs the Cargo tests and
+`tests/differential.py`, and installs `/usr/bin/hunkdiff` plus the MIT licence.
+It has no runtime dependencies and covers `x86_64` and `aarch64`. The
+`sha256sums` entry above is the checksum of the tarball.
 
 From `packaging/aur`:
 
+```sh
+makepkg --printsrcinfo > .SRCINFO
+makepkg -f
+makepkg -si
 ```
-makepkg --printsrcinfo > .SRCINFO   # after any PKGBUILD edit
-makepkg -f                          # build
-makepkg -si                         # build and install
-```
+
+`makepkg --printsrcinfo` must match `aur/.SRCINFO` after any PKGBUILD edit.
 
 ## Nix
 
-File: `nix/default.nix`, in the `callPackage` form used by `pkgs/by-name`:
+`nix/default.nix` uses `fetchCrate` and the `callPackage` form used by
+`pkgs/by-name`. The `src.hash` is the recursive hash of the unpacked crate, and
+the `cargoHash` covers the vendored dependency tree. The crate has no
+dependencies, so that tree is empty.
 
-```
+```sh
 nix-build -E 'with import <nixpkgs> {}; callPackage ./packaging/nix/default.nix {}'
 ./result/bin/hunkdiff a.txt b.txt
 ```
 
-`src.hash` is the recursive Nix hash of the unpacked tag tree.
-`cargoHash = "sha256-Nggx0J7WgwOx7TXo/mcB2gM8/fVsYNFOYDk4DNZWUuw="` covers the
-vendored crates; the crate has no dependencies, so it is the hash of an empty
-vendor tree and changes only if a dependency is added. The expression was built
-with Nix 2.36.0 against `nixos-unstable` on 2026-12-02.
-
 ## Releasing a new version
 
-1. Tag `vX.Y.Z` and publish the GitHub release.
-2. Run `sha256sum` on the tag tarball.
+1. Tag `vX.Y.Z` and publish the crate to crates.io.
+2. Download the published `.crate` and run `sha256sum` on it.
 3. In `aur/PKGBUILD`, update `pkgver` and `sha256sums`, then regenerate
    `aur/.SRCINFO` with `makepkg --printsrcinfo`.
-4. In `nix/default.nix`, update `version`, `src.hash` (recursive tree hash) and
-   `cargoHash` (vendor hash). Recompute both; do not carry them forward.
+4. In `nix/default.nix`, update `version` and both hashes. Recompute them from
+   the new crate; do not carry them forward.
 5. Build both recipes before publishing.

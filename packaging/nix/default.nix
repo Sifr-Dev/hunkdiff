@@ -1,18 +1,17 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitHub,
+  fetchCrate,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hunkdiff";
   version = "0.1.1";
 
-  src = fetchFromGitHub {
-    owner = "Sifr-Dev";
-    repo = "hunkdiff";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-/t7V52CPO6GW2whOAguXkGevfQ0j924mlfN2/vGn974=";
+  src = fetchCrate {
+    pname = "hunkdiff";
+    version = finalAttrs.version;
+    hash = "sha256-gHrLtub0haylG5MlZDOGD+HpDkIRPyfbaoWHw1IJdEA=";
   };
 
   # The crate has no dependencies, so the vendored tree is empty.
@@ -23,7 +22,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/Sifr-Dev/hunkdiff";
     license = lib.licenses.mit;
     mainProgram = "hunkdiff";
-    maintainers = with lib.maintainers; [ ];
     platforms = lib.platforms.unix;
   };
 })
