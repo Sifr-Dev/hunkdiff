@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 A diff of two 4,000-line text files with 100 changed lines, release build, warm
 page cache. The DP matrix for this pair is 4001 × 4001, about 16.0 million
 cells.
