@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-# البنية والحدود
+# البنية
 
 [English](../architecture.md) | **العربية**
 
