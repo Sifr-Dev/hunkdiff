@@ -117,21 +117,6 @@ with itself.
 
 The full policy is in [docs/verification.md](docs/verification.md).
 
-## Limits
-
-- Time and memory grow with the product of the two line counts. The matrix is
-  capped at 67,108,864 cells (256 MiB); above that it exits 2 instead of
-  switching to another algorithm.
-- Whole files are read into memory. There is no streaming mode.
-
-## What it does not do
-
-- No `--stat`, `-U<n>` or `--ignore-space-change`.
-- No binary detection, so there is no "Binary files differ" message.
-- No word diff and no side-by-side output.
-- It does not apply patches.
-- No linear-space path for inputs above the matrix cap.
-
 ## Testing
 
 ```sh

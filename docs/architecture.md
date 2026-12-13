@@ -1,4 +1,4 @@
-# Architecture and limits
+# Architecture
 
 **English** | [العربية](ar/architecture.md)
 
