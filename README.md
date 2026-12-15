@@ -1,6 +1,6 @@
 <div align="center">
 
-<p align="center"><img src="assets/brand/product.svg" alt="hunkdiff" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/hunkdiff/main/.github/banner.svg" alt="hunkdiff" width="72" height="72"></p>
 
 # hunkdiff
 
