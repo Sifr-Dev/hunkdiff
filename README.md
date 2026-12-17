@@ -157,4 +157,4 @@ exact hunk-body matches is the documented tie policy, not a failure.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahy.
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahi.
