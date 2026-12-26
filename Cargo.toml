@@ -2,7 +2,7 @@
 name = "hunkdiff"
 version = "0.1.2"
 edition = "2021"
-authors = ["Mohamed Salahy"]
+authors = ["Mohamed Abdullah Salahi"]
 description = "Zero-dependency line diff with unified hunks, deterministic tie-breaking and diff -u exit codes"
 license = "MIT"
 readme = "README.md"
